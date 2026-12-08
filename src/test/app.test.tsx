@@ -19,6 +19,14 @@ async function openAppSession() {
 }
 
 describe('App MVP flow', () => {
+  it('right-aligns the animated brand logo on the main screen', async () => {
+    await openAppSession()
+
+    const brandLogo = screen.getByLabelText('Branding FURA')
+    expect(brandLogo).toHaveClass('ml-auto', 'justify-end')
+    expect(brandLogo.querySelector('[aria-hidden="true"]')).toHaveClass('right-0')
+  })
+
   it('switches the active vehicle', async () => {
     const user = await openAppSession()
     const currentVehicleName = screen.getByTestId('active-vehicle-name').textContent ?? ''

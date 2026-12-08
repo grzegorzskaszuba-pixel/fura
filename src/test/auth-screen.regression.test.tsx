@@ -86,6 +86,9 @@ describe('Auth screen regression', () => {
       />,
     )
 
+    const brandLogo = screen.getByLabelText('Branding FURA')
+    expect(brandLogo).toHaveClass('ml-auto')
+    expect(brandLogo.querySelector('[aria-hidden="true"]')).toHaveClass('right-0')
     expect(screen.getByText('FURA')).toHaveClass('opacity-100')
     expect(screen.getByText('F', { exact: true })).toHaveClass('opacity-0')
 

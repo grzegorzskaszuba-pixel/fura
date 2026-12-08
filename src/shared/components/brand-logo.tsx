@@ -6,9 +6,14 @@ const LOGO_PHASE_INTERVAL_MS = 10000
 const logoPhases = ['pill', 'icon'] as const
 type LogoPhase = (typeof logoPhases)[number]
 
-export function BrandLogo() {
+type BrandLogoProps = {
+  align?: 'left' | 'right'
+}
+
+export function BrandLogo({ align = 'left' }: BrandLogoProps) {
   const [logoPhaseIndex, setLogoPhaseIndex] = useState(0)
   const logoPhase: LogoPhase = logoPhases[logoPhaseIndex]
+  const isRightAligned = align === 'right'
 
   useEffect(() => {
     const phaseInterval = window.setInterval(() => {
@@ -21,11 +26,18 @@ export function BrandLogo() {
   }, [])
 
   return (
-    <div className="relative inline-flex h-14 w-[188px] items-center justify-start" aria-label="Branding FURA">
+    <div
+      className={cn(
+        'relative h-14 w-[188px] items-center',
+        isRightAligned ? 'ml-auto flex justify-end' : 'inline-flex justify-start',
+      )}
+      aria-label="Branding FURA"
+    >
       <span
         aria-hidden="true"
         className={cn(
-          'absolute left-0 top-1/2 inline-flex h-14 -translate-y-1/2 items-center justify-center overflow-hidden rounded-full bg-white p-2 text-white shadow-sm ring-1 ring-zinc-200/80 transition-all duration-700 ease-in-out',
+          'absolute top-1/2 inline-flex h-14 -translate-y-1/2 items-center justify-center overflow-hidden rounded-full bg-white p-2 text-white shadow-sm ring-1 ring-zinc-200/80 transition-all duration-700 ease-in-out',
+          isRightAligned ? 'right-0' : 'left-0',
           logoPhase === 'pill' ? 'w-[152px] opacity-100' : 'w-14 opacity-100',
         )}
       >

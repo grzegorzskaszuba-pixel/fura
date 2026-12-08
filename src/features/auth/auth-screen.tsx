@@ -120,7 +120,7 @@ export function AuthScreen({ onLogin, onRegister, onRequestPasswordReset, allowR
         <CardContent className="p-6 sm:p-8 lg:p-10">
           <div className="mx-auto max-w-md space-y-7">
             <div className="space-y-4">
-              <BrandLogo />
+              <BrandLogo align="right" />
               <p className="text-base font-medium leading-7 text-zinc-950 sm:text-lg">Prosty dziennik serwisowy dla każdego auta.</p>
               {startupError ? <p className="rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-800">{startupError}</p> : null}
             </div>

@@ -682,7 +682,7 @@ export default function App() {
               </DropdownMenu>
             ) : null}
           </div>
-          <BrandLogo />
+          <BrandLogo align="right" />
         </header>
 
         {vehicles.length === 0 ? (
